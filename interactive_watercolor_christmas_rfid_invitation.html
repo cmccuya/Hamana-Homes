@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand-Painted Watercolor Christmas RFID Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-cream: #fcf8f0;
+      --paper-warm: #f6eedc;
+      --wc-crimson: #9e2a2b;
+      --wc-crimson-soft: rgba(158, 42, 43, 0.14);
+      --wc-pine: #2d4c3e;
+      --wc-sage: #5c7c69;
+      --wc-gold: #b88b4a;
+      --wc-ink: #382e29;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background-color: #ebe4d5;
+      color: var(--wc-ink);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Authentic Cold-Press Watercolor Paper Texture */
+    .watercolor-paper {
+      background-color: var(--paper-cream);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(184, 139, 74, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(92, 124, 105, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 25% 80%, rgba(158, 42, 43, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(184, 139, 74, 0.09) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.065'/%3E%3C/svg%3E");
+    }
+
+    /* Soft Pigment Wash Card */
+    .watercolor-card {
+      background: linear-gradient(165deg, rgba(255, 252, 245, 0.96) 0%, rgba(248, 240, 224, 0.94) 100%);
+      box-shadow: 
+        0 18px 40px -15px rgba(56, 46, 41, 0.18),
+        0 4px 12px -2px rgba(56, 46, 41, 0.08),
+        inset 0 0 32px rgba(184, 139, 74, 0.1);
+      border: 1px solid rgba(184, 139, 74, 0.35);
+      position: relative;
+    }
+
+    /* Hand-painted double botanical border effect */
+    .arch-frame {
+      border-radius: 170px 170px 28px 28px;
+      border: 2px solid rgba(158, 42, 43, 0.55);
+      box-shadow: 
+        0 0 0 5px rgba(252, 248, 240, 0.8),
+        0 0 0 7px rgba(184, 139, 74, 0.5),
+        inset 0 0 24px rgba(184, 139, 74, 0.12);
+    }
+
+    /* RFID Pulse Ring Animation */
+    @keyframes rfidRipple {
+      0% {
+        transform: scale(0.88);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+
+    .rfid-wave {
+      animation: rfidRipple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .rfid-wave-delay {
+      animation: rfidRipple 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+    }
+
+    /* Gentle floating candle glow */
+    @keyframes candleGlow {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .lantern-glow {
+      animation: candleGlow 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Smooth transitions between Cover and Open Invitation */
+    .stage-transition {
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3ece0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c5b49a;
+      border-radius: 999px;
+    }
+
+    /* Wax Seal Stamp Drop Animation */
+    @keyframes waxStampDrop {
+      0% { transform: scale(2.1) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(0.94) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .wax-stamped {
+      animation: waxStampDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen watercolor-paper selection:bg-[#9e2a2b] selection:text-white">
+
+  <!-- SVG Watercolor Filters for organic pigment edges & paper bleed -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="wc-bleed" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <radialGradient id="goldLeaf" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#f3dfa2" />
+        <stop offset="45%" stop-color="#c99b4e" />
+        <stop offset="100%" stop-color="#8c6223" />
+      </radialGradient>
+      <radialGradient id="crimsonWash" cx="40%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#c44546" />
+        <stop offset="65%" stop-color="#962426" />
+        <stop offset="100%" stop-color="#691517" />
+      </radialGradient>
+      <radialGradient id="pineWash" cx="35%" cy="35%" r="75%">
+        <stop offset="0%" stop-color="#4d7863" />
+        <stop offset="65%" stop-color="#2d4c3e" />
+        <stop offset="100%" stop-color="#1b3026" />
+      </radialGradient>
+      <radialGradient id="lanternWarmth" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95" />
+        <stop offset="55%" stop-color="#f7c85c" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#f7c85c" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Falling Soft Watercolor Snowflakes Canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- Top Floating Control Bar (Customize / Sound / Mode Switch) -->
+  <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <!-- RFID Pass Status Pill -->
+      <div id="rfidStatusPill" class="pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fcf8f0]/90 backdrop-blur-md border border-[#b88b4a]/40 shadow-sm text-xs font-display tracking-wider uppercase text-[#382e29]">
+        <span id="rfidLed" class="w-2.5 h-2.5 rounded-full bg-[#b88b4a] animate-pulse"></span>
+        <span id="rfidStatusText">RFID Pass Locked</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button id="toggleAudioBtn" onclick="toggleAudio()" title="Toggle Chimes" class="p-2.5 rounded-full bg-[#fcf8f0]/90 backdrop-blur-md border border-[#b88b4a]/40 shadow-sm text-[#382e29] hover:bg-[#f4ebd9] transition">
+          <svg id="audioIconOn" class="w-4 h-4 text-[#2d4c3e]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <svg id="audioIconOff" class="w-4 h-4 text-[#9e2a2b] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+        </button>
+
+        <button onclick="openEditorDrawer()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#2d4c3e] text-[#fcf8f0] hover:bg-[#223a2f] shadow-md text-xs sm:text-sm font-display tracking-wide uppercase transition">
+          <svg class="w-4 h-4 text-[#f3dfa2]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+          <span>Personalize Details</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2d4c3e] text-[#fcf8f0] text-sm font-display tracking-wide shadow-xl border border-[#f3dfa2]/40 opacity-0 pointer-events-none transition-all duration-300">
+    Action complete
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: INTERACTIVE RFID / NFC TAP-TO-OPEN COVER PASS
+       Unique Watercolor Motif: Snowy Brass Winter Lantern & Botanical Wreath
+       ===================================================================== -->
+  <main id="coverStage" class="min-h-screen flex flex-col items-center justify-center px-4 pt-16 pb-10 relative z-20 stage-transition">
+    
+    <!-- Watercolor Snowy Horizon Background Painting -->
+    <div class="fixed inset-x-0 bottom-0 h-56 pointer-events-none opacity-85 z-0">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" class="w-full h-full">
+        <path fill="#dce5e2" fill-opacity="0.7" d="M0,192L120,186.7C240,181,480,171,720,181.3C960,192,1200,224,1320,240L1440,256L1440,320L0,320Z"></path>
+        <path fill="#eef3f0" fill-opacity="0.9" d="M0,224L160,213.3C320,203,640,181,960,192C1280,203,1360,235,1440,250.7L1440,320L0,320Z"></path>
+      </svg>
+    </div>
+
+    <div class="w-full max-w-md mx-auto text-center relative z-10">
+      <p class="font-display uppercase tracking-[0.28em] text-xs sm:text-sm text-[#5c7c69] font-semibold mb-1" id="coverEyebrow">
+        You’re Cordially Invited To
+      </p>
+      <h1 class="font-script text-5xl sm:text-6xl text-[#9e2a2b] drop-shadow-sm mb-4 leading-tight" id="coverTitle">
+        A Winter Solstice Soirée
+      </h1>
+
+      <!-- Tactile Watercolor RFID / NFC Pass Card -->
+      <div onclick="unlockRfidInvitation()" role="button" tabindex="0" aria-label="Tap RFID Pass to Open Invitation"
+           onkeydown="if(event.key==='Enter'||event.key===' ') unlockRfidInvitation()"
+           class="group cursor-pointer watercolor-card rounded-[32px] p-6 sm:p-8 mx-auto transition-transform duration-500 hover:-translate-y-1.5 active:scale-[0.98] select-none">
+        
+        <!-- Corner Watercolor Botanical Sprigs -->
+        <div class="flex justify-between items-center text-[11px] font-display uppercase tracking-[0.22em] text-[#8c6223] mb-2">
+          <span>Pass No. 25-DEC</span>
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" stroke-linecap="round"/>
+            </svg>
+            NFC / RFID Enabled
+          </span>
+        </div>
+
+        <!-- BESPOKE WATERCOLOR ILLUSTRATION: Glowing Brass Winter Lantern & Poinsettia Wreath -->
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto my-2 flex items-center justify-center">
+          <!-- Soft watercolor pigment wash behind lantern -->
+          <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[#9e2a2b]/10 via-[#f3dfa2]/25 to-[#2d4c3e]/10 blur-xl"></div>
+
+          <svg viewBox="0 0 320 320" class="w-full h-full overflow-visible">
+            <!-- Soft Watercolor Wreath Foliage (Hand-painted style layered strokes) -->
+            <g filter="url(#wc-bleed)" opacity="0.92">
+              <!-- Outer Eucalyptus & Pine Wash -->
+              <circle cx="160" cy="162" r="108" fill="none" stroke="#4d7863" stroke-width="14" stroke-dasharray="28 14 18 10" opacity="0.45"/>
+              <circle cx="160" cy="162" r="102" fill="none" stroke="#2d4c3e" stroke-width="8" stroke-dasharray="16 20 24 12" opacity="0.6"/>
+              
+              <!-- Hand-painted Eucalyptus Leaves around Wreath -->
+              <g fill="#5c7c69" opacity="0.82">
+                <ellipse cx="75" cy="100" rx="16" ry="9" transform="rotate(-35 75 100)"/>
+                <ellipse cx="60" cy="135" rx="17" ry="9" transform="rotate(-65 60 135)"/>
+                <ellipse cx="62" cy="178" rx="16" ry="9" transform="rotate(-105 62 178)"/>
+                <ellipse cx="82" cy="218" rx="17" ry="9" transform="rotate(-135 82 218)"/>
+                <ellipse cx="115" cy="252" rx="16" ry="9" transform="rotate(-160 115 252)"/>
+                
+                <ellipse cx="245" cy="100" rx="16" ry="9" transform="rotate(35 245 100)"/>
+                <ellipse cx="260" cy="135" rx="17" ry="9" transform="rotate(65 260 135)"/>
+                <ellipse cx="258" cy="178" rx="16" ry="9" transform="rotate(105 258 178)"/>
+                <ellipse cx="238" cy="218" rx="17" ry="9" transform="rotate(135 238 218)"/>
+                <ellipse cx="205" cy="252" rx="16" ry="9" transform="rotate(160 205 252)"/>
+              </g>
+
+              <!-- Watercolor Winterberries -->
+              <g fill="url(#crimsonWash)">
+                <circle cx="88" cy="85" r="5.5"/>
+                <circle cx="78" cy="92" r="4.5"/>
+                <circle cx="232" cy="85" r="5.5"/>
+                <circle cx="242" cy="92" r="4.5"/>
+                <circle cx="68" cy="198" r="5"/>
+                <circle cx="252" cy="198" r="5"/>
+                <circle cx="132" cy="264" r="5"/>
+                <circle cx="188" cy="264" r="5"/>
+              </g>
+
+              <!-- Watercolor Poinsettia Bloom at Bottom Center -->
+              <g transform="translate(160, 262)">
+                <ellipse cx="-18" cy="-4" rx="16" ry="8" fill="#b83b3c" opacity="0.85" transform="rotate(-20 -18 -4)"/>
+                <ellipse cx="18" cy="-4" rx="16" ry="8" fill="#b83b3c" opacity="0.85" transform="rotate(20 18 -4)"/>
+                <ellipse cx="-12" cy="8" rx="15" ry="7" fill="#9e2a2b" opacity="0.9" transform="rotate(25 -12 8)"/>
+                <ellipse cx="12" cy="8" rx="15" ry="7" fill="#9e2a2b" opacity="0.9" transform="rotate(-25 12 8)"/>
+                <ellipse cx="0" cy="-12" rx="8" ry="15" fill="#c44546" opacity="0.85"/>
+                <circle cx="0" cy="0" r="4.5" fill="#e6b95c"/>
+              </g>
+            </g>
+
+            <!-- Warm Candlelight Halo Inside Lantern -->
+            <circle cx="160" cy="166" r="58" fill="url(#lanternWarmth)" class="lantern-glow"/>
+
+            <!-- Antique Watercolor Brass & Forest-Green Winter Lantern -->
+            <g filter="url(#wc-bleed)">
+              <!-- Hanging Ring -->
+              <circle cx="160" cy="76" r="9" fill="none" stroke="url(#goldLeaf)" stroke-width="3.5"/>
+              <!-- Lantern Dome Cap -->
+              <path d="M132 114 Q160 82 188 114 Z" fill="url(#pineWash)" stroke="#233b30" stroke-width="1.5"/>
+              <rect x="126" y="113" width="68" height="7" rx="3.5" fill="url(#goldLeaf)"/>
+              
+              <!-- Lantern Glass Body -->
+              <path d="M134 120 L186 120 L180 208 L140 208 Z" fill="#fff9e2" fill-opacity="0.72" stroke="url(#goldLeaf)" stroke-width="3"/>
+              <!-- Mullion Bars -->
+              <line x1="160" y1="120" x2="160" y2="208" stroke="url(#goldLeaf)" stroke-width="2.5"/>
+              
+              <!-- Glowing Pillar Candle Inside -->
+              <rect x="150" y="166" width="20" height="40" rx="3" fill="#fcf5e3" stroke="#d9c6a3" stroke-width="1"/>
+              <!-- Flame -->
+              <path d="M160 144 Q167 156 160 164 Q153 156 160 144 Z" fill="#f5a623" class="lantern-glow"/>
+              <path d="M160 149 Q163 156 160 162 Q157 156 160 149 Z" fill="#fffbe0"/>
+
+              <!-- Lantern Base -->
+              <rect x="128" y="208" width="64" height="8" rx="3" fill="url(#goldLeaf)"/>
+              <path d="M136 216 L184 216 L178 225 L142 225 Z" fill="url(#pineWash)"/>
+            </g>
+
+            <!-- Velvet Crimson Ribbon Bow at Top -->
+            <g transform="translate(160, 62)" filter="url(#wc-bleed)">
+              <path d="M-4 4 C-26 -14 -44 4 -24 14 C-14 18 -6 10 -4 6 Z" fill="url(#crimsonWash)"/>
+              <path d="M4 4 C26 -14 44 4 24 14 C14 18 6 10 4 6 Z" fill="url(#crimsonWash)"/>
+              <path d="M-5 8 L-18 34 L-9 30 L-2 10 Z" fill="#821d1f"/>
+              <path d="M5 8 L18 34 L9 30 L2 10 Z" fill="#821d1f"/>
+              <rect x="-6" y="0" width="12" height="10" rx="4" fill="#691517"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive RFID / NFC Tap Sensor Badge -->
+        <div class="relative inline-flex flex-col items-center justify-center mt-1">
+          <div class="relative flex items-center justify-center">
+            <!-- Animated Ripple Waves -->
+            <span class="absolute w-16 h-16 rounded-full border-2 border-[#b88b4a]/60 rfid-wave"></span>
+            <span class="absolute w-16 h-16 rounded-full border border-[#9e2a2b]/50 rfid-wave-delay"></span>
+
+            <!-- Gold-Leaf & Crimson Tap Button -->
+            <div class="relative z-10 w-16 h-16 rounded-full bg-gradient-to-br from-[#9e2a2b] to-[#6e191a] border-2 border-[#f3dfa2] shadow-lg flex items-center justify-center text-[#fcf8f0] group-hover:scale-105 transition">
+              <svg class="w-7 h-7 text-[#f3dfa2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5A4.5 4.5 0 0 1 8.5 9.5M12 17a8 8 0 0 1 0-10M15.5 19.5a11.5 11.5 0 0 1 0-15" />
+                <circle cx="5.5" cy="12" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+
+          <span class="mt-3 font-display font-bold uppercase tracking-[0.22em] text-xs sm:text-sm text-[#9e2a2b]">
+            Tap Card to Unlock Invitation
+          </span>
+          <span class="text-[11px] italic text-[#6b5d54] mt-0.5">
+            Simulated NFC / RFID Seal • Click or Tap Anywhere on Pass
+          </span>
+        </div>
+      </div>
+
+      <!-- Guest Name Preview Tag -->
+      <p class="mt-4 font-display italic text-base text-[#594b42]">
+        Prepared exclusively for <span id="coverGuestName" class="font-semibold text-[#2d4c3e] underline decoration-[#b88b4a]/60">Honored Guest</span>
+      </p>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: UNLOCKED MULTI-SECTION INTERACTIVE WATERCOLOR INVITATION
+       ===================================================================== -->
+  <section id="invitationStage" class="hidden opacity-0 min-h-screen pt-16 pb-20 px-4 relative z-20 stage-transition">
+    <div class="max-w-xl mx-auto space-y-10">
+
+      <!-- SECTION 1: ARCHED BOTANICAL MAIN INVITATION CARD -->
+      <div class="watercolor-card arch-frame px-6 sm:px-10 pt-10 pb-9 text-center relative overflow-visible">
+        
+        <!-- Top Bespoke Watercolor Pine & Gold Bell Crest -->
+        <div class="w-64 sm:w-72 mx-auto -mt-16 mb-2 pointer-events-none">
+          <svg viewBox="0 0 320 120" class="w-full h-auto overflow-visible" filter="url(#wc-bleed)">
+            <!-- Pine & Cedar Boughs -->
+            <path d="M25 75 Q90 35 160 55 Q230 35 295 75" fill="none" stroke="#2d4c3e" stroke-width="11" stroke-linecap="round" opacity="0.75"/>
+            <path d="M45 85 Q105 50 160 62 Q215 50 275 85" fill="none" stroke="#5c7c69" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+            <!-- Watercolor Holly & Berries -->
+            <g fill="#9e2a2b">
+              <circle cx="95" cy="58" r="4.5"/><circle cx="103" cy="63" r="4"/>
+              <circle cx="225" cy="58" r="4.5"/><circle cx="217" cy="63" r="4"/>
+              <circle cx="62" cy="74" r="4"/><circle cx="258" cy="74" r="4"/>
+            </g>
+            <!-- Olive Silk Ribbon Bow -->
+            <path d="M156 52 C122 24 94 48 128 64 C142 70 152 60 156 55 Z" fill="#5c7c69"/>
+            <path d="M164 52 C198 24 226 48 192 64 C178 70 168 60 164 55 Z" fill="#5c7c69"/>
+            <path d="M153 60 L132 104 L145 96 L157 63 Z" fill="#466352"/>
+            <path d="M167 60 L188 104 L175 96 L163 63 Z" fill="#466352"/>
+            <!-- Twin Antique Gold Bells -->
+            <g transform="translate(146, 66) rotate(-12)">
+              <path d="M-11 22 L11 22 L7 4 C5 -2 -5 -2 -7 4 Z" fill="url(#goldLeaf)"/>
+              <circle cx="0" cy="23" r="3" fill="#8c6223"/>
+            </g>
+            <g transform="translate(174, 66) rotate(12)">
+              <path d="M-11 22 L11 22 L7 4 C5 -2 -5 -2 -7 4 Z" fill="url(#goldLeaf)"/>
+              <circle cx="0" cy="23" r="3" fill="#8c6223"/>
+            </g>
+            <rect x="152" y="48" width="16" height="11" rx="4" fill="#3a5446"/>
+          </svg>
+        </div>
+
+        <p class="font-display uppercase tracking-[0.26em] text-xs sm:text-sm text-[#5c7c69] font-semibold">
+          A Very Merry
+        </p>
+        <h2 id="displayEventTitle" class="font-script text-5xl sm:text-6xl text-[#9e2a2b] my-1 leading-none">
+          Christmas Gathering
+        </h2>
+
+        <!-- Delicate Watercolor Divider -->
+        <div class="flex items-center justify-center gap-3 my-4">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-[#b88b4a]"></span>
+          <span class="w-2 h-2 rotate-45 bg-[#9e2a2b]/70"></span>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-[#b88b4a]"></span>
+        </div>
+
+        <p class="font-display uppercase tracking-[0.22em] text-xs text-[#6b5d54]">
+          Hosted By
+        </p>
+        <p id="displayHostName" class="font-display font-bold text-xl sm:text-2xl tracking-wider text-[#2d4c3e] uppercase mt-0.5">
+          The Castellano Family
+        </p>
+
+        <!-- Date & Time Highlight -->
+        <div class="my-6 py-3.5 px-4 rounded-2xl bg-[#f5ecda]/80 border border-[#b88b4a]/30">
+          <p id="displayDateTime" class="font-display font-bold text-lg sm:text-xl tracking-widest text-[#382e29] uppercase">
+            December 22 • 6:00 PM
+          </p>
+          <p id="displayAddress" class="text-sm text-[#594b42] mt-1">
+            418 Pinecrest Conservatory, Rosewood, CA 90210
+          </p>
+        </div>
+
+        <!-- Interactive Location & Calendar Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openLocationModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#9e2a2b] text-[#fcf8f0] hover:bg-[#821f20] font-display uppercase tracking-widest text-xs font-semibold shadow-md transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Check Location</span>
+          </button>
+
+          <button onclick="copyInvitationAddress()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#fcf8f0] text-[#2d4c3e] border border-[#2d4c3e]/30 hover:bg-[#f2eadb] font-display uppercase tracking-widest text-xs font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy Address</span>
+          </button>
+        </div>
+
+        <!-- Unique Watercolor Side Accent: Snowy Gingerbread Cottage & Winter Pines -->
+        <div class="mt-7 pt-4 border-t border-[#b88b4a]/25 flex flex-col items-center">
+          <svg viewBox="0 0 360 110" class="w-full max-w-xs h-auto" filter="url(#wc-bleed)">
+            <!-- Snow Mound -->
+            <path d="M10 98 Q180 76 350 98 Z" fill="#e4ece9"/>
+            <!-- Watercolor Pine Trees Left -->
+            <g fill="#4d7863" opacity="0.8">
+              <polygon points="55,92 72,42 89,92"/>
+              <polygon points="82,94 96,55 110,94" fill="#2d4c3e"/>
+            </g>
+            <!-- Cozy Watercolor Winter Cottage in Center -->
+            <g transform="translate(142, 32)">
+              <!-- Chimney + Puff of Smoke -->
+              <rect x="52" y="4" width="10" height="18" fill="#8c4a3c"/>
+              <circle cx="57" cy="-4" r="4" fill="#d8e0dd" opacity="0.7"/>
+              <circle cx="62" cy="-11" r="5.5" fill="#d8e0dd" opacity="0.5"/>
+              <!-- Cottage Walls -->
+              <rect x="12" y="26" width="56" height="36" rx="2" fill="#b57c52"/>
+              <!-- Snowy Roof -->
+              <path d="M4 28 L40 4 L76 28 Z" fill="#9e2a2b"/>
+              <path d="M3 28 L40 3 L77 28" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+              <!-- Warm Glowing Windows -->
+              <rect x="20" y="36" width="11" height="12" rx="1.5" fill="#ffe699" stroke="#fcf8f0" stroke-width="1.5"/>
+              <rect x="49" y="36" width="11" height="12" rx="1.5" fill="#ffe699" stroke="#fcf8f0" stroke-width="1.5"/>
+              <!-- Arched Door -->
+              <path d="M35 62 L35 44 A5 5 0 0 1 45 44 L45 62 Z" fill="#5e3224"/>
+            </g>
+            <!-- Watercolor Pine Trees Right -->
+            <g fill="#4d7863" opacity="0.8">
+              <polygon points="255,94 269,55 283,94" fill="#2d4c3e"/>
+              <polygon points="278,92 295,42 312,92"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SECTION 2: ATTIRE, FESTIVE FEAST & WHAT TO BRING CARD -->
+      <div class="watercolor-card rounded-[28px] px-6 sm:px-10 py-9 text-center relative">
+        <!-- Top Crimson Velvet Bow -->
+        <div class="w-32 mx-auto -mt-14 mb-3">
+          <svg viewBox="0 0 160 70" class="w-full h-auto" filter="url(#wc-bleed)">
+            <path d="M76 28 C44 2 14 26 48 42 C62 48 72 38 76 32 Z" fill="url(#crimsonWash)"/>
+            <path d="M84 28 C116 2 146 26 112 42 C98 48 88 38 84 32 Z" fill="url(#crimsonWash)"/>
+            <path d="M73 34 L52 66 L66 60 L77 36 Z" fill="#7a1c1e"/>
+            <path d="M87 34 L108 66 L94 60 L83 36 Z" fill="#7a1c1e"/>
+            <rect x="72" y="23" width="16" height="12" rx="4" fill="#5e1214"/>
+          </svg>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-display font-bold tracking-[0.22em] text-base sm:text-lg text-[#9e2a2b] uppercase">
+              Attire
+            </h3>
+            <p id="displayAttire" class="text-sm sm:text-base text-[#463b35] max-w-md mx-auto mt-1 leading-relaxed">
+              Festive Velvet & Winter Cocktail. A touch of emerald, crimson, or gold sparkle is warmly encouraged!
+            </p>
+          </div>
+
+          <div class="h-px w-24 mx-auto bg-[#b88b4a]/35"></div>
+
+          <div>
+            <h3 class="font-display font-bold tracking-[0.22em] text-base sm:text-lg text-[#9e2a2b] uppercase">
+              Festive Feast & Spirits
+            </h3>
+            <p id="displayFood" class="text-sm sm:text-base text-[#463b35] max-w-md mx-auto mt-1 leading-relaxed">
+              Join us by the hearth for spiced mulled wine, artisanal winter grazing boards, and a candlelit holiday supper.
+            </p>
+          </div>
+
+          <div class="h-px w-24 mx-auto bg-[#b88b4a]/35"></div>
+
+          <div>
+            <h3 class="font-display font-bold tracking-[0.22em] text-base sm:text-lg text-[#9e2a2b] uppercase">
+              What To Bring
+            </h3>
+            <p id="displayBring" class="text-sm sm:text-base text-[#463b35] max-w-md mx-auto mt-1 leading-relaxed">
+              Your holiday cheer, a favorite seasonal toast, and room for warm gingerbread & spiced pears!
+            </p>
+          </div>
+        </div>
+
+        <!-- Bespoke Watercolor Illustration: Spiced Mulled Wine Mug, Cinnamon & Gingerbread Star -->
+        <div class="mt-6 flex justify-center">
+          <svg viewBox="0 0 260 95" class="w-56 h-auto" filter="url(#wc-bleed)">
+            <!-- Watercolor Cranberry & Mulled Wine Mug -->
+            <g transform="translate(55, 22)">
+              <path d="M40 16 C54 16 54 44 40 44" fill="none" stroke="#9e2a2b" stroke-width="5" stroke-linecap="round"/>
+              <rect x="6" y="10" width="36" height="44" rx="6" fill="url(#crimsonWash)"/>
+              <ellipse cx="24" cy="10" rx="18" ry="4.5" fill="#f7ebd2"/>
+              <!-- Cinnamon Stick & Star Anise -->
+              <rect x="28" y="0" width="5" height="22" rx="2" fill="#8c5332" transform="rotate(22 28 0)"/>
+              <circle cx="18" cy="10" r="3.5" fill="#6e3a1e"/>
+            </g>
+            <!-- Watercolor Iced Gingerbread Star Cookie -->
+            <g transform="translate(155, 48)">
+              <polygon points="0,-24 7,-8 24,-6 11,6 15,23 0,14 -15,23 -11,6 -24,-6 -7,-8" fill="#c2834c" stroke="#fcf8f0" stroke-width="2"/>
+              <circle cx="0" cy="0" r="3" fill="#9e2a2b"/>
+            </g>
+            <!-- Pine Sprig & Berries -->
+            <path d="M98 76 Q130 66 165 78" fill="none" stroke="#2d4c3e" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="122" cy="72" r="3.5" fill="#9e2a2b"/>
+            <circle cx="130" cy="75" r="3" fill="#9e2a2b"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SECTION 3: INTERACTIVE WAX-SEALED "KINDLY RSVP" WATERCOLOR ENVELOPE -->
+      <div class="watercolor-card rounded-[28px] px-6 sm:px-9 py-9 relative">
+        <!-- Envelope Flap Decorative Top Border -->
+        <div class="text-center mb-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#9e2a2b]/10 text-[#9e2a2b] font-display uppercase tracking-[0.22em] text-xs font-semibold mb-1">
+            Digital Wax Seal Pass
+          </span>
+          <h3 class="font-script text-4xl sm:text-5xl text-[#9e2a2b]">
+            Kindly RSVP
+          </h3>
+          <p class="font-display uppercase tracking-[0.18em] text-xs text-[#6b5d54] mt-1">
+            Before <span id="displayRsvpDeadline">December 10</span>
+          </p>
+        </div>
+
+        <!-- Interactive RSVP Form -->
+        <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">
+              Your Full Name *
+            </label>
+            <input type="text" id="guestNameInput" required placeholder="e.g., Clara & Julian Vance"
+                   class="w-full px-4 py-2.5 rounded-xl bg-[#fcf8f0] border border-[#b88b4a]/45 focus:outline-none focus:border-[#9e2a2b] text-sm text-[#382e29]" />
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1.5">
+              Will You Join Us? *
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="yes" checked class="peer sr-only" />
+                <div class="px-4 py-2.5 rounded-xl border border-[#b88b4a]/45 bg-[#fcf8f0] peer-checked:bg-[#2d4c3e] peer-checked:text-[#fcf8f0] peer-checked:border-[#2d4c3e] text-center text-xs sm:text-sm font-display uppercase tracking-wider font-semibold transition">
+                  Joyfully Accepts
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="no" class="peer sr-only" />
+                <div class="px-4 py-2.5 rounded-xl border border-[#b88b4a]/45 bg-[#fcf8f0] peer-checked:bg-[#9e2a2b] peer-checked:text-[#fcf8f0] peer-checked:border-[#9e2a2b] text-center text-xs sm:text-sm font-display uppercase tracking-wider font-semibold transition">
+                  Regretfully Declines
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">
+                Number of Guests
+              </label>
+              <select id="guestCountInput" class="w-full px-4 py-2.5 rounded-xl bg-[#fcf8f0] border border-[#b88b4a]/45 focus:outline-none focus:border-[#9e2a2b] text-sm text-[#382e29]">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests (Family)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">
+                Dietary / Song Request
+              </label>
+              <input type="text" id="guestNoteInput" placeholder="e.g., Vegetarian, White Christmas"
+                     class="w-full px-4 py-2.5 rounded-xl bg-[#fcf8f0] border border-[#b88b4a]/45 focus:outline-none focus:border-[#9e2a2b] text-sm text-[#382e29]" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full mt-2 py-3 rounded-full bg-gradient-to-r from-[#9e2a2b] to-[#7d1f20] text-[#fcf8f0] font-display uppercase tracking-[0.22em] text-xs sm:text-sm font-bold shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+            <span>Seal & Send RSVP</span>
+            <svg class="w-4 h-4 text-[#f3dfa2]" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6z"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Sealed Confirmation State (Hidden until RSVP submitted) -->
+        <div id="rsvpConfirmedBox" class="hidden text-center py-4 space-y-3">
+          <!-- Hand-Painted Watercolor Crimson Wax Seal -->
+          <div class="w-24 h-24 mx-auto wax-stamped">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" filter="url(#wc-bleed)">
+              <circle cx="60" cy="60" r="50" fill="url(#crimsonWash)"/>
+              <circle cx="60" cy="60" r="38" fill="none" stroke="#f3dfa2" stroke-width="2" opacity="0.75"/>
+              <!-- Snowflake / Star Emblem inside Wax -->
+              <path d="M60 32 L60 88 M32 60 L88 60 M40 40 L80 80 M80 40 L40 80" stroke="#f3dfa2" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="7" fill="#9e2a2b" stroke="#f3dfa2" stroke-width="2"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-xl text-[#2d4c3e]" id="rsvpConfirmHeading">
+            Your Pass is Sealed!
+          </h4>
+          <p class="text-sm text-[#463b35] max-w-sm mx-auto" id="rsvpConfirmSummary">
+            Thank you! Your RSVP has been recorded on your RFID holiday pass.
+          </p>
+          <button onclick="resetRsvpForm()" class="text-xs font-display uppercase tracking-widest text-[#9e2a2b] underline hover:text-[#6e191a]">
+            Update RSVP Response
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION 4: LIVE COUNTDOWN PLAQUE ("COUNTING DOWN TO CHRISTMAS CHEER") -->
+      <div class="text-center space-y-3 pt-2">
+        <p class="font-display font-bold uppercase tracking-[0.24em] text-xs sm:text-sm text-[#9e2a2b]">
+          Counting Down To Christmas Cheer
+        </p>
+
+        <!-- Forest-Green & Gold-Trimmed Watercolor Countdown Plaque -->
+        <div class="relative max-w-md mx-auto rounded-[28px] bg-gradient-to-br from-[#2d4c3e] via-[#233d31] to-[#1a2e25] p-5 sm:p-6 border-2 border-[#d4af6a] shadow-xl text-[#fcf8f0]">
+          <!-- Decorative Holly & Red Bow Topper -->
+          <div class="w-28 mx-auto -mt-10 mb-2">
+            <svg viewBox="0 0 140 50" class="w-full h-auto" filter="url(#wc-bleed)">
+              <ellipse cx="42" cy="32" rx="16" ry="7" fill="#4d7863" transform="rotate(-15 42 32)"/>
+              <ellipse cx="98" cy="32" rx="16" ry="7" fill="#4d7863" transform="rotate(15 98 32)"/>
+              <path d="M67 22 C44 4 24 22 48 34 C58 38 65 30 67 26 Z" fill="#b83b3c"/>
+              <path d="M73 22 C96 4 116 22 92 34 C82 38 75 30 73 26 Z" fill="#b83b3c"/>
+              <circle cx="70" cy="24" r="5" fill="#7a1c1e"/>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 items-center font-display">
+            <div>
+              <div id="cdDays" class="text-3xl sm:text-4xl font-bold tracking-wider text-[#f3dfa2]">00</div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#dce5e2] mt-1">Days</div>
+            </div>
+            <div>
+              <div id="cdHours" class="text-3xl sm:text-4xl font-bold tracking-wider text-[#f3dfa2]">00</div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#dce5e2] mt-1">Hours</div>
+            </div>
+            <div>
+              <div id="cdMinutes" class="text-3xl sm:text-4xl font-bold tracking-wider text-[#f3dfa2]">00</div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#dce5e2] mt-1">Minutes</div>
+            </div>
+            <div>
+              <div id="cdSeconds" class="text-3xl sm:text-4xl font-bold tracking-wider text-[#f3dfa2]">00</div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#dce5e2] mt-1">Seconds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back to Locked RFID Pass Button -->
+        <div class="pt-4">
+          <button onclick="lockRfidInvitation()" class="inline-flex items-center gap-1.5 font-display uppercase tracking-[0.22em] text-xs text-[#6b5d54] hover:text-[#9e2a2b] transition">
+            <span>‹ Back to RFID Cover Pass</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       LOCATION PREVIEW MODAL (Replaces alert() with bespoke card modal)
+       ===================================================================== -->
+  <div id="locationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#241d19]/50 backdrop-blur-sm">
+    <div class="watercolor-card rounded-3xl max-w-md w-full p-6 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-[#9e2a2b]/10 flex items-center justify-center text-[#9e2a2b]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-2xl text-[#2d4c3e]">Event Venue & Directions</h3>
+      <p id="modalAddressText" class="text-sm text-[#463b35] font-medium">
+        418 Pinecrest Conservatory, Rosewood, CA 90210
+      </p>
+      <!-- Stylized Watercolor Map Graphic -->
+      <div class="rounded-2xl overflow-hidden border border-[#b88b4a]/40 bg-[#eef3ef] p-4 relative">
+        <svg viewBox="0 0 300 120" class="w-full h-28">
+          <path d="M0 30 Q90 60 150 40 T300 55" fill="none" stroke="#c8d6cf" stroke-width="14"/>
+          <path d="M70 0 Q110 60 95 120" fill="none" stroke="#e3d5be" stroke-width="10"/>
+          <path d="M180 0 Q160 70 220 120" fill="none" stroke="#e3d5be" stroke-width="10"/>
+          <!-- Pin -->
+          <circle cx="150" cy="48" r="14" fill="#9e2a2b" fill-opacity="0.2"/>
+          <circle cx="150" cy="48" r="6" fill="#9e2a2b"/>
+          <text x="150" y="75" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="12" font-weight="bold" fill="#2d4c3e">Winter Gathering Venue</text>
+        </svg>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button onclick="copyInvitationAddress()" class="px-4 py-2 rounded-full bg-[#2d4c3e] text-[#fcf8f0] font-display uppercase tracking-wider text-xs font-semibold">
+          Copy Address
+        </button>
+        <button onclick="closeLocationModal()" class="px-4 py-2 rounded-full border border-[#b88b4a]/50 text-[#382e29] font-display uppercase tracking-wider text-xs font-semibold">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CUSTOMIZE DETAILS DRAWER (Live Personalization Editor)
+       ===================================================================== -->
+  <aside id="editorDrawer" class="fixed inset-0 z-50 hidden justify-end bg-[#241d19]/45 backdrop-blur-xs">
+    <div class="w-full max-w-md h-full watercolor-paper border-l border-[#b88b4a]/40 shadow-2xl p-6 overflow-y-auto flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-[#b88b4a]/30">
+          <div>
+            <h2 class="font-display font-bold text-xl text-[#2d4c3e]">Customize Invitation</h2>
+            <p class="text-xs text-[#6b5d54]">Personalize your watercolor RFID invitation live</p>
+          </div>
+          <button onclick="closeEditorDrawer()" class="p-2 rounded-full hover:bg-[#e8decb] text-[#382e29]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-4 mt-5 text-sm">
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Guest Name on RFID Cover</label>
+            <input id="editGuestCover" type="text" value="Honored Guest" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Event Script Title</label>
+            <input id="editEventTitle" type="text" value="Christmas Gathering" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Hosted By</label>
+            <input id="editHostName" type="text" value="The Castellano Family" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Date & Time Display</label>
+            <input id="editDateTime" type="text" value="December 22 • 6:00 PM" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Venue Address</label>
+            <input id="editAddress" type="text" value="418 Pinecrest Conservatory, Rosewood, CA 90210" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Attire Note</label>
+            <textarea id="editAttire" rows="2" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40">Festive Velvet & Winter Cocktail. A touch of emerald, crimson, or gold sparkle is warmly encouraged!</textarea>
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Food & Drinks Note</label>
+            <textarea id="editFood" rows="2" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40">Join us by the hearth for spiced mulled wine, artisanal winter grazing boards, and a candlelit holiday supper.</textarea>
+          </div>
+
+          <div>
+            <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">What To Bring</label>
+            <input id="editBring" type="text" value="Your holiday cheer, a favorite seasonal toast, and room for warm gingerbread & spiced pears!" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">RSVP Deadline</label>
+              <input id="editRsvpDeadline" type="text" value="December 10" oninput="syncInvitationData()" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40" />
+            </div>
+            <div>
+              <label class="block font-display uppercase tracking-wider text-xs font-semibold text-[#382e29] mb-1">Countdown Target</label>
+              <input id="editCountdownDate" type="datetime-local" value="2026-12-22T18:00" oninput="syncInvitationData()" class="w-full px-2.5 py-2 rounded-xl bg-white/80 border border-[#b88b4a]/40 text-xs" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-[#b88b4a]/30 flex gap-2">
+        <button onclick="closeEditorDrawer(); showToast('Invitation details updated!')" class="w-full py-3 rounded-full bg-[#2d4c3e] text-[#fcf8f0] font-display uppercase tracking-widest text-xs font-bold shadow-md hover:bg-[#223a2f] transition">
+          Done & Preview Invitation
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // STATE & AUDIO ENGINE (Tone.js Chime on RFID Unlock)
+    // =========================================================================
+    let audioEnabled = true;
+    let countdownTarget = new Date("2026-12-22T18:00:00").getTime();
+
+    function playRfidUnlockChime() {
+      if (!audioEnabled || typeof Tone === "undefined") return;
+      try {
+        Tone.start();
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.02, decay: 0.4, sustain: 0.1, release: 1.4 }
+        }).toDestination();
+        synth.volume.value = -10;
+        const now = Tone.now();
+        synth.triggerAttackRelease("E5", "8n", now);
+        synth.triggerAttackRelease("G#5", "8n", now + 0.11);
+        synth.triggerAttackRelease("B5", "4n", now + 0.22);
+      } catch (e) {
+        // Ignore audio errors if browser blocks autoplay
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById("audioIconOn").classList.toggle("hidden", !audioEnabled);
+      document.getElementById("audioIconOff").classList.toggle("hidden", audioEnabled);
+      showToast(audioEnabled ? "Holiday chimes enabled" : "Holiday chimes muted");
+    }
+
+    // =========================================================================
+    // RFID / NFC TAP-TO-UNLOCK TRANSITION LOGIC
+    // =========================================================================
+    function unlockRfidInvitation() {
+      playRfidUnlockChime();
+
+      // Update RFID Status Pill
+      const led = document.getElementById("rfidLed");
+      const statusText = document.getElementById("rfidStatusText");
+      led.classList.remove("bg-[#b88b4a]");
+      led.classList.add("bg-[#2d4c3e]");
+      statusText.textContent = "RFID Verified • Pass Unlocked";
+
+      const coverStage = document.getElementById("coverStage");
+      const invitationStage = document.getElementById("invitationStage");
+
+      coverStage.style.opacity = "0";
+      coverStage.style.transform = "scale(0.96) translateY(-14px)";
+
+      setTimeout(() => {
+        coverStage.classList.add("hidden");
+        invitationStage.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => {
+          invitationStage.style.opacity = "1";
+        });
+      }, 420);
+    }
+
+    function lockRfidInvitation() {
+      const led = document.getElementById("rfidLed");
+      const statusText = document.getElementById("rfidStatusText");
+      led.classList.remove("bg-[#2d4c3e]");
+      led.classList.add("bg-[#b88b4a]");
+      statusText.textContent = "RFID Pass Locked";
+
+      const coverStage = document.getElementById("coverStage");
+      const invitationStage = document.getElementById("invitationStage");
+
+      invitationStage.style.opacity = "0";
+      setTimeout(() => {
+        invitationStage.classList.add("hidden");
+        coverStage.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => {
+          coverStage.style.opacity = "1";
+          coverStage.style.transform = "scale(1) translateY(0)";
+        });
+      }, 380);
+    }
+
+    // =========================================================================
+    // LIVE PERSONALIZATION EDITOR SYNC
+    // =========================================================================
+    function openEditorDrawer() {
+      const drawer = document.getElementById("editorDrawer");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+    }
+
+    function closeEditorDrawer() {
+      const drawer = document.getElementById("editorDrawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+    }
+
+    function syncInvitationData() {
+      const guestCover = document.getElementById("editGuestCover").value || "Honored Guest";
+      const eventTitle = document.getElementById("editEventTitle").value || "Christmas Gathering";
+      const hostName = document.getElementById("editHostName").value || "The Castellano Family";
+      const dateTime = document.getElementById("editDateTime").value || "December 22 • 6:00 PM";
+      const address = document.getElementById("editAddress").value || "418 Pinecrest Conservatory, Rosewood, CA";
+      const attire = document.getElementById("editAttire").value;
+      const food = document.getElementById("editFood").value;
+      const bring = document.getElementById("editBring").value;
+      const deadline = document.getElementById("editRsvpDeadline").value || "December 10";
+      const targetVal = document.getElementById("editCountdownDate").value;
+
+      document.getElementById("coverGuestName").textContent = guestCover;
+      document.getElementById("coverTitle").textContent = eventTitle;
+      document.getElementById("displayEventTitle").textContent = eventTitle;
+      document.getElementById("displayHostName").textContent = hostName;
+      document.getElementById("displayDateTime").textContent = dateTime;
+      document.getElementById("displayAddress").textContent = address;
+      document.getElementById("modalAddressText").textContent = address;
+      document.getElementById("displayAttire").textContent = attire;
+      document.getElementById("displayFood").textContent = food;
+      document.getElementById("displayBring").textContent = bring;
+      document.getElementById("displayRsvpDeadline").textContent = deadline;
+
+      if (targetVal) {
+        const parsed = new Date(targetVal).getTime();
+        if (!isNaN(parsed)) countdownTarget = parsed;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE RSVP SUBMISSION & WAX SEAL ANIMATION
+    // =========================================================================
+    function handleRsvpSubmit(e) {
+      e.preventDefault();
+      playRfidUnlockChime();
+
+      const name = document.getElementById("guestNameInput").value.trim();
+      const attending = document.querySelector('input[name="attendance"]:checked').value === "yes";
+      const count = document.getElementById("guestCountInput").value;
+      const note = document.getElementById("guestNoteInput").value.trim();
+
+      document.getElementById("rsvpForm").classList.add("hidden");
+      const confirmedBox = document.getElementById("rsvpConfirmedBox");
+      confirmedBox.classList.remove("hidden");
+
+      document.getElementById("rsvpConfirmHeading").textContent = attending
+        ? `We Can't Wait to See You, ${name}!`
+        : `You'll Be Missed, ${name}`;
+
+      document.getElementById("rsvpConfirmSummary").textContent = attending
+        ? `Confirmed for ${count} ${count === "1" ? "guest" : "guests"}${note ? ` • Note: "${note}"` : ""}. Your digital wax seal is active.`
+        : `Thank you for letting us know. Sending warm holiday wishes your way!`;
+
+      showToast("RSVP sealed with crimson wax!");
+    }
+
+    function resetRsvpForm() {
+      document.getElementById("rsvpConfirmedBox").classList.add("hidden");
+      document.getElementById("rsvpForm").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // LOCATION MODAL & CLIPBOARD COPY (Using document.execCommand('copy'))
+    // =========================================================================
+    function openLocationModal() {
+      const modal = document.getElementById("locationModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLocationModal() {
+      const modal = document.getElementById("locationModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function copyInvitationAddress() {
+      const addressText = document.getElementById("displayAddress").textContent.trim();
+      const tempInput = document.createElement("textarea");
+      tempInput.value = addressText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Address copied to clipboard!");
+      } catch (err) {
+        showToast("Address ready: " + addressText);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      banner.textContent = msg;
+      banner.style.opacity = "1";
+      banner.style.transform = "translate(-50%, -4px)";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.style.opacity = "0";
+        banner.style.transform = "translate(-50%, 6px)";
+      }, 2600);
+    }
+
+    // =========================================================================
+    // LIVE COUNTDOWN TIMER
+    // =========================================================================
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, countdownTarget - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // =========================================================================
+    // SUBTLE WATERCOLOR SNOWFALL CANVAS ANIMATION
+    // =========================================================================
+    window.onload = function () {
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 38 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3.2 + 1.2,
+        speedY: Math.random() * 0.55 + 0.25,
+        drift: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.45 + 0.2
+      }));
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(animateSnow);
+      }
+      animateSnow();
+    };
+  </script>
+</body>
+</html>
