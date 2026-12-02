@@ -1,3 +1,5 @@
+import { blockNumber, pingSubscribers, reaches } from "./push";
+
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
   run(): Promise<unknown>;
@@ -15,6 +17,8 @@ interface Env {
   GOOGLE_CLIENT_EMAIL?: string;
   GOOGLE_PRIVATE_KEY?: string;
   VISITS_KEY?: string;
+  VAPID_PUBLIC_KEY?: string;
+  VAPID_PRIVATE_KEY?: string;
 }
 
 type Reply = {
@@ -28,6 +32,12 @@ type Reply = {
   potluck: string;
   suggestions: string;
 };
+
+const SESSION_MS = 400 * 24 * 60 * 60 * 1000;
+
+function sessionExpiry() {
+  return new Date(Date.now() + SESSION_MS).toISOString();
+}
 
 const COLUMNS = [
   "guest_id",
@@ -77,6 +87,12 @@ export default {
     }
     if (request.method === "POST" && url.pathname === "/auth/logout") {
       return cors(await logout(request, env));
+    }
+    if (request.method === "GET" && url.pathname === "/push/key") {
+      return cors(await pushKey(env));
+    }
+    if (request.method === "POST" && url.pathname === "/push/subscribe") {
+      return cors(await subscribePush(request, env));
     }
     if (request.method === "GET" && url.pathname === "/notices") {
       return cors(await residentNotices(request, env));
@@ -331,7 +347,7 @@ async function login(request: Request, env: Env) {
     return json({ error: "An admin still needs to approve this account." }, 403);
   }
   const token = [...crypto.getRandomValues(new Uint8Array(32))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  const expires = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+  const expires = sessionExpiry();
   await env.DB.prepare("INSERT INTO sessions (token_hash, email, expires_at) VALUES (?, ?, ?)").bind(await sha256(token), email, expires).run();
   await saveSignIn(request, env, account.name, account.block_lot);
   return json({ token, name: account.name, email: account.email, blockLot: account.block_lot, role: account.role === "admin" ? "admin" : "resident" });
@@ -471,6 +487,69 @@ async function currentAccount(request: Request, env: Env) {
   return json(account);
 }
 
+async function pushKey(env: Env) {
+  if (!env.VAPID_PUBLIC_KEY) return json({ error: "Alerts are not connected yet." }, 503);
+  return json({ publicKey: env.VAPID_PUBLIC_KEY });
+}
+
+async function subscribePush(request: Request, env: Env) {
+  if (!env.VAPID_PUBLIC_KEY) return json({ error: "Alerts are not connected yet." }, 503);
+  let body: { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
+  try {
+    body = JSON.parse(await request.text()) as typeof body;
+  } catch {
+    return json({ error: "This phone could not be saved." }, 400);
+  }
+  const endpoint = typeof body.endpoint === "string" ? body.endpoint.trim() : "";
+  const p256dh = typeof body.keys?.p256dh === "string" ? body.keys.p256dh : "";
+  const auth = typeof body.keys?.auth === "string" ? body.keys.auth : "";
+  if (!endpoint.startsWith("https://") || !p256dh || !auth) return json({ error: "This phone could not be saved." }, 400);
+  await ensurePush(env);
+  const account = await accountFromRequest(request, env);
+  await env.DB.prepare(
+    `INSERT INTO push_subscriptions (endpoint, p256dh, auth, email, block, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(endpoint) DO UPDATE SET
+       p256dh = excluded.p256dh,
+       auth = excluded.auth,
+       email = excluded.email,
+       block = excluded.block,
+       updated_at = excluded.updated_at`,
+  )
+    .bind(endpoint, p256dh, auth, account?.email || "", account ? blockNumber(account.blockLot) : "", new Date().toISOString())
+    .run();
+  return json({ ok: true });
+}
+
+async function ensurePush(env: Env) {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS push_subscriptions (
+      endpoint TEXT PRIMARY KEY,
+      p256dh TEXT NOT NULL,
+      auth TEXT NOT NULL,
+      email TEXT NOT NULL DEFAULT '',
+      block TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL
+    )`,
+  ).run();
+}
+
+async function sendPing(env: Env, message: { title: string; body: string; blocks: string }) {
+  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return { pinged: 0, alerts: false };
+  await ensurePush(env);
+  const found = await env.DB.prepare("SELECT endpoint, p256dh, auth, block FROM push_subscriptions").all<{
+    endpoint: string;
+    p256dh: string;
+    auth: string;
+    block: string;
+  }>();
+  const result = await pingSubscribers(env, found.results, message);
+  for (const endpoint of result.gone) {
+    await env.DB.prepare("DELETE FROM push_subscriptions WHERE endpoint = ?").bind(endpoint).run();
+  }
+  return { pinged: result.pinged, alerts: true };
+}
+
 async function logout(request: Request, env: Env) {
   const token = bearer(request);
   if (token) {
@@ -484,19 +563,23 @@ async function residentNotices(request: Request, env: Env) {
   const account = await accountFromRequest(request, env);
   if (!account) return json({ error: "Sign in again." }, 401);
   const posts = await loadPosts(env);
-  return json({ notices: posts.filter((post) => post.kind === "notice") });
+  const block = blockNumber(account.blockLot);
+  const visible = account.role === "admin" ? posts : posts.filter((post) => reaches(post.blocks, block));
+  return json({ notices: visible.filter((post) => post.kind === "notice") });
 }
 
 async function residentBoard(request: Request, env: Env) {
   const account = await accountFromRequest(request, env);
   if (!account) return json({ error: "Sign in again." }, 401);
-  return json({ posts: await loadPosts(env) });
+  const posts = await loadPosts(env);
+  const visible = account.role === "admin" ? posts : posts.filter((post) => reaches(post.blocks, blockNumber(account.blockLot)));
+  return json({ posts: visible });
 }
 
 async function savePost(request: Request, env: Env) {
   const admin = await adminFromRequest(request, env);
   if (!admin) return json({ error: "Only an admin can post." }, 403);
-  let body: { action?: unknown; id?: unknown; kind?: unknown; tag?: unknown; title?: unknown; when?: unknown; body?: unknown };
+  let body: { action?: unknown; id?: unknown; kind?: unknown; tag?: unknown; title?: unknown; when?: unknown; summary?: unknown; body?: unknown; blocks?: unknown; file?: unknown; ping?: unknown };
   try {
     body = JSON.parse(await request.text()) as typeof body;
   } catch {
@@ -513,37 +596,52 @@ async function savePost(request: Request, env: Env) {
   const tag = typeof body.tag === "string" ? body.tag.trim().slice(0, 40) : "";
   const title = typeof body.title === "string" ? body.title.trim().slice(0, 140) : "";
   const when = typeof body.when === "string" ? body.when.trim().slice(0, 40) : "";
-  const message = typeof body.body === "string" ? body.body.trim().slice(0, 2000) : "";
+  const summary = typeof body.summary === "string" ? body.summary.trim().slice(0, 240) : "";
+  const message = typeof body.body === "string" ? body.body.trim().slice(0, 8000) : "";
+  const blocks = typeof body.blocks === "string" ? body.blocks.trim().slice(0, 120) : "";
+  const file = typeof body.file === "string" ? body.file.trim().replace(/^\/+/, "").slice(0, 200) : "";
   if (!kind || !title || !message) return json({ error: "Add a title and a message." }, 400);
+  if (file && (file.includes("..") || file.includes("://"))) return json({ error: "That paper link cannot be used." }, 400);
   const now = new Date().toISOString();
   if (id) {
     const found = await env.DB.prepare("SELECT id FROM posts WHERE id = ?").bind(id).all<{ id: string }>();
-    if (!found.results[0]) return json({ error: "That post is not here." }, 404);
-    await env.DB.prepare("UPDATE posts SET kind = ?, tag = ?, title = ?, when_label = ?, body = ?, updated_at = ? WHERE id = ?")
-      .bind(kind, tag, title, when, message, now, id)
-      .run();
+    if (found.results[0]) {
+      await env.DB.prepare("UPDATE posts SET kind = ?, tag = ?, title = ?, when_label = ?, summary = ?, body = ?, blocks = ?, file = ?, updated_at = ? WHERE id = ?")
+        .bind(kind, tag, title, when, summary, message, blocks, file, now, id)
+        .run();
+    } else {
+      await env.DB.prepare(
+        "INSERT INTO posts (id, kind, tag, title, when_label, summary, body, blocks, file, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+        .bind(id, kind, tag, title, when, summary, message, blocks, file, now, now)
+        .run();
+    }
   } else {
     await env.DB.prepare(
-      "INSERT INTO posts (id, kind, tag, title, when_label, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO posts (id, kind, tag, title, when_label, summary, body, blocks, file, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
-      .bind(crypto.randomUUID(), kind, tag, title, when, message, now, now)
+      .bind(crypto.randomUUID(), kind, tag, title, when, summary, message, blocks, file, now, now)
       .run();
   }
-  return json({ posts: await loadPosts(env) });
+  const ping = body.ping === true ? await sendPing(env, { title, body: summary || message, blocks }) : { pinged: 0, alerts: false };
+  return json({ posts: await loadPosts(env), pinged: ping.pinged, alerts: ping.alerts });
 }
 
 async function loadPosts(env: Env) {
   await ensurePosts(env);
   const found = await env.DB.prepare(
-    "SELECT id, kind, tag, title, when_label, body, created_at FROM posts ORDER BY created_at DESC",
-  ).all<{ id: string; kind: string; tag: string; title: string; when_label: string; body: string; created_at: string }>();
+    "SELECT id, kind, tag, title, when_label, summary, body, blocks, file, created_at FROM posts ORDER BY created_at DESC",
+  ).all<{ id: string; kind: string; tag: string; title: string; when_label: string; summary: string; body: string; blocks: string; file: string; created_at: string }>();
   return found.results.map((post) => ({
     id: post.id,
     kind: post.kind === "event" || post.kind === "paper" ? post.kind : "notice",
     tag: post.tag,
     title: post.title,
     when: post.when_label,
+    summary: post.summary || "",
     body: post.body,
+    blocks: post.blocks || "",
+    file: post.file || "",
   }));
 }
 
@@ -560,6 +658,21 @@ async function ensurePosts(env: Env) {
       updated_at TEXT NOT NULL
     )`,
   ).run();
+  try {
+    await env.DB.prepare("ALTER TABLE posts ADD COLUMN blocks TEXT NOT NULL DEFAULT ''").run();
+  } catch {
+    /* The column is already there. */
+  }
+  try {
+    await env.DB.prepare("ALTER TABLE posts ADD COLUMN summary TEXT NOT NULL DEFAULT ''").run();
+  } catch {
+    /* The column is already there. */
+  }
+  try {
+    await env.DB.prepare("ALTER TABLE posts ADD COLUMN file TEXT NOT NULL DEFAULT ''").run();
+  } catch {
+    /* The column is already there. */
+  }
   const count = await env.DB.prepare("SELECT COUNT(*) AS total FROM posts").all<{ total: number }>();
   if (count.results[0]?.total) return;
   const seeds: [string, string, string, string, string, string, string][] = [
@@ -586,15 +699,17 @@ async function accountFromRequest(request: Request, env: Env) {
   const token = bearer(request);
   if (!token) return null;
   await ensureAccounts(env);
+  const tokenHash = await sha256(token);
   const found = await env.DB.prepare(
     `SELECT accounts.email, accounts.name, accounts.phone, accounts.block_lot, accounts.role, accounts.status
      FROM sessions JOIN accounts ON accounts.email = sessions.email
      WHERE sessions.token_hash = ? AND sessions.expires_at > ?`,
   )
-    .bind(await sha256(token), new Date().toISOString())
+    .bind(tokenHash, new Date().toISOString())
     .all<{ email: string; name: string; phone: string; block_lot: string; role: string; status: string }>();
   const account = found.results[0];
   if (!account || account.status !== "approved") return null;
+  await env.DB.prepare("UPDATE sessions SET expires_at = ? WHERE token_hash = ?").bind(sessionExpiry(), tokenHash).run();
   return {
     email: account.email,
     name: account.name,

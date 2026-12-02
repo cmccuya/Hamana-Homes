@@ -3,51 +3,11 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AlertBell, syncAlerts } from "@/components/alert-bell";
+import { portalApi, rememberHousehold, rememberToken } from "@/lib/portal-session";
 
-const PROFILE_KEY = "hamana-portal";
-const TOKEN_KEY = "hamana-portal-token";
-
-export type Household = {
-  name: string;
-  blockLot: string;
-  email: string;
-  phone?: string;
-  role?: "admin" | "resident";
-};
-
-export function readHousehold(): Household | null {
-  try {
-    const raw = sessionStorage.getItem(PROFILE_KEY);
-    const token = sessionStorage.getItem(TOKEN_KEY);
-    if (!raw || !token) return null;
-    const parsed = JSON.parse(raw) as Partial<Household>;
-    if (!parsed.name || !parsed.blockLot || !parsed.email) return null;
-    return {
-      name: parsed.name,
-      blockLot: parsed.blockLot,
-      email: parsed.email,
-      phone: parsed.phone || "",
-      role: parsed.role,
-    };
-  } catch {
-    return null;
-  }
-}
-
-export function rememberHousehold(household: Household) {
-  sessionStorage.setItem(PROFILE_KEY, JSON.stringify(household));
-}
-
-export function authHeader(): Record<string, string> {
-  const token = sessionStorage.getItem(TOKEN_KEY);
-  return token ? { authorization: `Bearer ${token}` } : {};
-}
-
-export function portalApi(path: string) {
-  const base = process.env.NEXT_PUBLIC_RSVP_URL;
-  if (!base) return "";
-  return new URL(path, base).href;
-}
+export type { Household } from "@/lib/portal-session";
+export { authHeader, forgetHousehold, portalApi, readHousehold, rememberHousehold, rememberToken } from "@/lib/portal-session";
 
 export function Gate() {
   const router = useRouter();
@@ -88,11 +48,9 @@ export function Gate() {
         setError(body.error || "That email or password does not match an account.");
         return;
       }
-      sessionStorage.setItem(TOKEN_KEY, body.token);
-      sessionStorage.setItem(
-        PROFILE_KEY,
-        JSON.stringify({ name: body.name, blockLot: body.blockLot, email: body.email || address, role: body.role || "resident" }),
-      );
+      rememberToken(body.token);
+      rememberHousehold({ name: body.name, blockLot: body.blockLot, email: body.email || address, role: body.role || "resident" });
+      await syncAlerts();
       router.push("/dashboard");
     } catch {
       setError("The gate could not be reached. Try again.");
@@ -132,6 +90,7 @@ export function Gate() {
         <p className="gate-switch">
           New here? <Link href="/register">Ask for an account</Link>
         </p>
+        <AlertBell signedIn={false} />
       </section>
     </main>
   );

@@ -1053,6 +1053,35 @@ input, textarea {
 .notes-list time { color: var(--ink-soft); font-size: 0.82rem; }
 .notes-list strong { display: block; margin-top: 0.25rem; }
 .notes-list p, .plaque p, .ticket p { margin: 0.2rem 0 0; color: var(--ink-soft); }
+.notes-list a.note-card { display: block; color: inherit; text-decoration: none; }
+.notes-list a.note-card em {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--berry-deep);
+  font-style: normal;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.notes-list a.note-card:hover strong { text-decoration: underline; }
+.composer textarea.short { min-height: 4.2rem; }
+.composer textarea.letter-box { min-height: 14rem; }
+.back-top { margin: 0 0 0.9rem; }
+.back-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(58, 42, 34, 0.16);
+  border-radius: 12px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.circular h1 { max-width: 16ch; font-size: clamp(2rem, 4vw, 3rem); }
+.circular p { max-width: 62ch; line-height: 1.55; color: var(--ink); }
+.circular p.circular-meta { color: var(--ink-soft); }
+.circular ul { margin: 0.4rem 0 0.8rem; padding-left: 1.2rem; }
+.circular li { margin: 0.15rem 0; }
 
 .side-stack { display: grid; gap: 1rem; }
 .plaque h2 { font-size: 1.8rem; }
@@ -1092,6 +1121,33 @@ input, textarea {
 .facts dd { margin: 0.15rem 0 0; font-family: var(--font-display), Georgia, serif; font-size: 1.35rem; }
 
 .waiting { display: grid; place-items: center; color: var(--ink-soft); }
+
+.alert-card {
+  margin-top: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(58, 42, 34, 0.12);
+}
+.gate-card .alert-card { color: var(--ink); }
+.alert-card p { margin: 0.35rem 0; line-height: 1.4; }
+.alert-help { color: var(--ink-soft); font-size: 0.88rem; }
+.alert-on { color: var(--pine); font-weight: 650; }
+.alert-card button {
+  min-height: 44px;
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  background: var(--berry);
+  color: #fff;
+  font-weight: 650;
+}
+.composer .check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+.composer .check input { width: auto; }
 
 @media (max-width: 800px) {
   .gate, .home, .hearth-grid { grid-template-columns: 1fr; }

@@ -5,8 +5,9 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { event } from "@/lib/event";
 import { readReply } from "@/lib/reply";
-import { authHeader, portalApi, readHousehold, rememberHousehold, type Household } from "@/components/portal-gate";
-import { Desk, type Post } from "@/components/portal-desk";
+import { authHeader, forgetHousehold, portalApi, readHousehold, rememberHousehold, type Household } from "@/components/portal-gate";
+import { AlertBell, syncAlerts } from "@/components/alert-bell";
+import { Desk, noticeSummary, type Post } from "@/components/portal-desk";
 
 type Room = "home" | "notices" | "events" | "household" | "documents" | "desk" | "residents";
 
@@ -65,6 +66,7 @@ export function PortalHome() {
         const account = (await response.json()) as Household;
         setHousehold(account);
         setReply(readReply());
+        syncAlerts().catch(() => undefined);
         const notes = await fetch(board, { headers: authHeader() });
         if (!notes.ok) throw new Error("signed out");
         const body = (await notes.json()) as { posts?: Post[] };
@@ -78,8 +80,7 @@ export function PortalHome() {
         }
       })
       .catch(() => {
-        sessionStorage.removeItem("hamana-portal");
-        sessionStorage.removeItem("hamana-portal-token");
+        forgetHousehold();
         router.replace("/login");
       });
   }, [router]);
@@ -105,8 +106,8 @@ export function PortalHome() {
     if (base) {
       fetch(new URL("/auth/logout", base).href, { method: "POST", headers: authHeader() }).catch(() => undefined);
     }
-    sessionStorage.removeItem("hamana-portal");
-    sessionStorage.removeItem("hamana-portal-token");
+    forgetHousehold();
+    syncAlerts().catch(() => undefined);
     router.replace("/login");
   }
 
@@ -158,10 +159,13 @@ export function PortalHome() {
               <ul className="notes-list">
                 {notices.map((note) => (
                   <li key={note.id}>
-                    <span>{note.tag}</span>
-                    <time>{note.when}</time>
-                    <strong>{note.title}</strong>
-                    <p>{note.body}</p>
+                    <Link className="note-card" href={`/notice/?id=${encodeURIComponent(note.id)}`}>
+                      <span>{note.tag}</span>
+                      <time>{[note.when, note.blocks ? `Blocks ${note.blocks}` : ""].filter(Boolean).join(" · ")}</time>
+                      <strong>{note.title}</strong>
+                      <p>{noticeSummary(note)}</p>
+                      <em>Read the notice</em>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -173,6 +177,8 @@ export function PortalHome() {
                   <h2>{household.name}</h2>
                   <p>Block and lot {household.blockLot}</p>
                   <p>Hamana Homes, Sto. Rosario</p>
+                  <p>This phone stays signed in until you step out.</p>
+                  <AlertBell signedIn blockLot={household.blockLot} />
                 </article>
                 <PartyCard post={party} replyComing={reply?.coming} />
               </div>
@@ -333,6 +339,7 @@ function ProfileForm({ household, onSaved }: { household: Household; onSaved: (n
       const next = { ...household, name: body.name, email: body.email, phone: body.phone || phone, blockLot: body.blockLot, role: body.role || household.role };
       rememberHousehold(next);
       onSaved(next);
+      syncAlerts().catch(() => undefined);
       setPassword("");
       setSaved("Your details are saved.");
     } catch {

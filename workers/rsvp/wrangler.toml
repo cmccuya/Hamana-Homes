@@ -9,3 +9,4 @@ database_id = "15ac1ee7-8d0b-416d-a1ce-c542e1453427"
 
 [vars]
 SHEET_TAB = "RSVPs"
+VAPID_PUBLIC_KEY = "BOJvLHShDHVbtw0N3jwOo5gjXT8BVaM1DkCEZ5mnmesFIKpfZPme35r-w_1FwkusXm2IgD91CoIyfu2ZX2_-M78"
