@@ -400,7 +400,7 @@ function PartyCard({ post, replyComing, large = false }: { post?: Post; replyCom
             {replyComing === "yes" ? "This phone already said yes." : replyComing === "no" ? "This phone already declined." : "Your reply is still open."}
           </p>
         ) : null}
-        {party ? <Link href="/#rsvp">Open the invitation</Link> : null}
+        {party ? <Link href="/party">Open the invitation</Link> : null}
       </div>
     </article>
   );

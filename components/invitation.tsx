@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { RiseIn, WriteIn, letterDelay, useInView, wordDelay } from "@/components/motion";
 import { Countdown } from "@/components/countdown";
@@ -116,6 +117,9 @@ export function Invitation() {
       {view === "cover" ? (
         <section className="cover rise" key="cover">
           <Image className="cover-bg" src="/art/snow.jpg" alt="" fill priority sizes="100vw" />
+          <Link className="cover-home" href="/">
+            Hamana Homes
+          </Link>
           <div className="cover-inner">
             <div className="crest">
               <div className="crest-sway">

@@ -16,9 +16,8 @@ const body = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Hamana Homes Thanksgiving & Year-End Party",
-  description:
-    "Hamana Homes invites every household to the Thanksgiving and year-end party at the Club House on December 19 at 6:00 PM.",
+  title: "Hamana Homes",
+  description: "Hamana Homes in Sto. Rosario, Magalang. Notices, your household, and the club house.",
 };
 
 export default function RootLayout({
