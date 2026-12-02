@@ -13,6 +13,7 @@ export function Register() {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [ready, setReady] = useState(false);
 
   async function ask(event: FormEvent) {
     event.preventDefault();
@@ -39,11 +40,12 @@ export function Register() {
           blockLot: blockLot.trim(),
         }),
       });
-      const body = (await response.json()) as { error?: string };
+      const body = (await response.json()) as { error?: string; ready?: boolean };
       if (!response.ok) {
         setError(body.error || "The office could not take that request.");
         return;
       }
+      setReady(body.ready === true);
       setSent(true);
     } catch {
       setError("The gate could not be reached. Try again.");
@@ -69,7 +71,11 @@ export function Register() {
         <h2>Ask for a key.</h2>
         {sent ? (
           <>
-            <p className="lede">The office has your name. An admin still has to approve it before you can sign in.</p>
+            <p className="lede">
+              {ready
+                ? "Your account is ready. You can sign in now."
+                : "The office has your name. An admin still has to approve it before you can sign in."}
+            </p>
             <p className="gate-switch">
               <Link href="/login">Back to the gate</Link>
             </p>

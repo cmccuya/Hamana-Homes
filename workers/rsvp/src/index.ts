@@ -312,14 +312,26 @@ async function registerAccount(request: Request, env: Env) {
   await ensureAccounts(env);
   const existing = await env.DB.prepare("SELECT email FROM accounts WHERE email = ?").bind(fields.email).all<{ email: string }>();
   if (existing.results[0]) return json({ error: "That email already has an account." }, 409);
+  const admins = await env.DB.prepare("SELECT email FROM accounts WHERE role = 'admin'").all<{ email: string }>();
+  const opening = admins.results.length === 0;
   const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare(
     `INSERT INTO accounts (email, name, block_lot, phone, password_salt, password_hash, created_at, status, role)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', 'resident')`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(fields.email, fields.name, fields.blockLot, fields.phone, salt, await hashPassword(fields.password, salt), new Date().toISOString())
+    .bind(
+      fields.email,
+      fields.name,
+      fields.blockLot,
+      fields.phone,
+      salt,
+      await hashPassword(fields.password, salt),
+      new Date().toISOString(),
+      opening ? "approved" : "pending",
+      opening ? "admin" : "resident",
+    )
     .run();
-  return json({ ok: true });
+  return json({ ok: true, ready: opening });
 }
 
 async function login(request: Request, env: Env) {
