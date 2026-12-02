@@ -58,15 +58,15 @@ export function Register() {
 
   return (
     <main className="portal gate">
-      <section className="gate-yard" aria-hidden="true">
-        <p className="gate-mark">The village gate</p>
-        <h1>Hamana Homes</h1>
-        <p>Sto. Rosario, Magalang, Pampanga</p>
-        <div className="gate-arch">
-          <span />
-          <i />
-          <i />
-        </div>
+      <section className="gate-yard gate-banner">
+        <picture>
+          <source media="(min-width: 1025px)" srcSet={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/art/hamana-banner-desktop.jpg`} />
+          <source media="(min-width: 601px)" srcSet={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/art/hamana-banner-tablet.jpg`} />
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/art/hamana-banner-phone.jpg`}
+            alt="Hamana Homes, Magalang, Pampanga. Delightful living made better."
+          />
+        </picture>
       </section>
       <section className="gate-card">
         <p className="eyebrow">New household</p>
