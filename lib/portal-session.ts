@@ -6,6 +6,7 @@ export type Household = {
   blockLot: string;
   email: string;
   phone?: string;
+  street?: string;
   role?: "admin" | "resident";
 };
 
@@ -29,6 +30,7 @@ export function readHousehold(): Household | null {
       blockLot: parsed.blockLot,
       email: parsed.email,
       phone: parsed.phone || "",
+      street: parsed.street || "",
       role: parsed.role,
     };
   } catch {

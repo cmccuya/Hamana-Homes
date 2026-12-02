@@ -14,6 +14,7 @@ type Room = "home" | "notices" | "events" | "household" | "documents" | "desk" |
 type Resident = {
   email: string;
   name: string;
+  street?: string;
   blockLot: string;
   status: "pending" | "approved";
   role: "admin" | "resident";
@@ -175,7 +176,7 @@ export function PortalHome() {
                 <article className="plaque">
                   <p className="eyebrow">Your household</p>
                   <h2>{household.name}</h2>
-                  <p>Block and lot {household.blockLot}</p>
+                  <p>{[household.street, `Block and lot ${household.blockLot}`].filter(Boolean).join(" · ")}</p>
                   <p>Hamana Homes, Sto. Rosario</p>
                   <p>This phone stays signed in until you step out.</p>
                   <AlertBell signedIn blockLot={household.blockLot} />
@@ -207,6 +208,10 @@ export function PortalHome() {
               <div>
                 <dt>Subdivision</dt>
                 <dd>Hamana Homes</dd>
+              </div>
+              <div>
+                <dt>Street</dt>
+                <dd>{household.street || "Not given"}</dd>
               </div>
               <div>
                 <dt>Block and lot</dt>
@@ -242,7 +247,7 @@ export function PortalHome() {
                         <Link href={`/household/?email=${encodeURIComponent(person.email)}`}>{person.name}</Link>
                       </strong>
                       <p>
-                        {person.email} · {person.blockLot}
+                        {[person.email, person.street, person.blockLot].filter(Boolean).join(" · ")}
                       </p>
                     </div>
                     <Link className="details" href={`/household/?email=${encodeURIComponent(person.email)}`}>
@@ -305,6 +310,7 @@ function ProfileForm({ household, onSaved }: { household: Household; onSaved: (n
   const [name, setName] = useState(household.name);
   const [email, setEmail] = useState(household.email);
   const [phone, setPhone] = useState(household.phone || "");
+  const [street, setStreet] = useState(household.street || "");
   const [blockLot, setBlockLot] = useState(household.blockLot);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -315,8 +321,9 @@ function ProfileForm({ household, onSaved }: { household: Household; onSaved: (n
     setName(household.name);
     setEmail(household.email);
     setPhone(household.phone || "");
+    setStreet(household.street || "");
     setBlockLot(household.blockLot);
-  }, [household.name, household.email, household.phone, household.blockLot]);
+  }, [household.name, household.email, household.phone, household.street, household.blockLot]);
 
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -329,14 +336,14 @@ function ProfileForm({ household, onSaved }: { household: Household; onSaved: (n
       const response = await fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json", ...authHeader() },
-        body: JSON.stringify({ name, email, phone, blockLot, password }),
+        body: JSON.stringify({ name, email, phone, street, blockLot, password }),
       });
       const body = (await response.json()) as Household & { error?: string };
       if (!response.ok || !body.name || !body.email || !body.blockLot) {
         setError(body.error || "Those details could not be saved.");
         return;
       }
-      const next = { ...household, name: body.name, email: body.email, phone: body.phone || phone, blockLot: body.blockLot, role: body.role || household.role };
+      const next = { ...household, name: body.name, email: body.email, phone: body.phone || phone, street: body.street || street, blockLot: body.blockLot, role: body.role || household.role };
       rememberHousehold(next);
       onSaved(next);
       syncAlerts().catch(() => undefined);
@@ -363,6 +370,10 @@ function ProfileForm({ household, onSaved }: { household: Household; onSaved: (n
       <label>
         Phone number
         <input type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} />
+      </label>
+      <label>
+        Street
+        <input value={street} onChange={(event) => setStreet(event.target.value)} />
       </label>
       <label>
         Block and lot

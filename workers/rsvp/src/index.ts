@@ -305,7 +305,7 @@ async function recordSignIn(request: Request, env: Env) {
 
 async function registerAccount(request: Request, env: Env) {
   const fields = await readAccountFields(request);
-  if (!fields) return json({ error: "Add your email, password, name, phone number, and block and lot." }, 400);
+  if (!fields) return json({ error: "Add your email, password, name, phone number, street, and block and lot." }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return json({ error: "Use a real email address." }, 400);
   if (fields.password.length < 6) return json({ error: "Use at least 6 characters for the password." }, 400);
   if (fields.phone.replace(/\D/g, "").length < 7) return json({ error: "Add a phone number." }, 400);
@@ -316,14 +316,15 @@ async function registerAccount(request: Request, env: Env) {
   const opening = admins.results.length === 0;
   const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare(
-    `INSERT INTO accounts (email, name, block_lot, phone, password_salt, password_hash, created_at, status, role)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO accounts (email, name, block_lot, phone, street, password_salt, password_hash, created_at, status, role)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
     .bind(
       fields.email,
       fields.name,
       fields.blockLot,
       fields.phone,
+      fields.street,
       salt,
       await hashPassword(fields.password, salt),
       new Date().toISOString(),
@@ -346,10 +347,10 @@ async function login(request: Request, env: Env) {
   if (!email || !password) return json({ error: "Enter your email and password." }, 400);
   await ensureAccounts(env);
   const found = await env.DB.prepare(
-    "SELECT email, name, block_lot, password_salt, password_hash, status, role FROM accounts WHERE email = ?",
+    "SELECT email, name, block_lot, phone, street, password_salt, password_hash, status, role FROM accounts WHERE email = ?",
   )
     .bind(email)
-    .all<{ email: string; name: string; block_lot: string; password_salt: string; password_hash: string; status: string; role: string }>();
+    .all<{ email: string; name: string; block_lot: string; phone: string; street: string; password_salt: string; password_hash: string; status: string; role: string }>();
   const account = found.results[0];
   const hash = account ? await hashPassword(password, account.password_salt) : await hashPassword(password, "missing-account");
   if (!account || !safeEqual(hash, account.password_hash)) {
@@ -362,15 +363,23 @@ async function login(request: Request, env: Env) {
   const expires = sessionExpiry();
   await env.DB.prepare("INSERT INTO sessions (token_hash, email, expires_at) VALUES (?, ?, ?)").bind(await sha256(token), email, expires).run();
   await saveSignIn(request, env, account.name, account.block_lot);
-  return json({ token, name: account.name, email: account.email, blockLot: account.block_lot, role: account.role === "admin" ? "admin" : "resident" });
+  return json({
+    token,
+    name: account.name,
+    email: account.email,
+    phone: account.phone || "",
+    street: account.street || "",
+    blockLot: account.block_lot,
+    role: account.role === "admin" ? "admin" : "resident",
+  });
 }
 
 async function listAccounts(request: Request, env: Env) {
   const admin = await adminFromRequest(request, env);
   if (!admin) return json({ error: "Only an admin can see accounts." }, 403);
   const found = await env.DB.prepare(
-    "SELECT email, name, block_lot, phone, status, role, created_at FROM accounts ORDER BY created_at DESC",
-  ).all<{ email: string; name: string; block_lot: string; phone: string; status: string; role: string; created_at: string }>();
+    "SELECT email, name, block_lot, phone, street, status, role, created_at FROM accounts ORDER BY created_at DESC",
+  ).all<{ email: string; name: string; block_lot: string; phone: string; street: string; status: string; role: string; created_at: string }>();
   return json({ accounts: found.results.map(publicAccount) });
 }
 
@@ -380,20 +389,21 @@ async function accountDetail(request: Request, env: Env, url: URL) {
   const email = (url.searchParams.get("email") || "").trim().toLowerCase();
   if (!email) return json({ error: "Choose a household." }, 400);
   const found = await env.DB.prepare(
-    "SELECT email, name, block_lot, phone, status, role, created_at FROM accounts WHERE email = ?",
+    "SELECT email, name, block_lot, phone, street, status, role, created_at FROM accounts WHERE email = ?",
   )
     .bind(email)
-    .all<{ email: string; name: string; block_lot: string; phone: string; status: string; role: string; created_at: string }>();
+    .all<{ email: string; name: string; block_lot: string; phone: string; street: string; status: string; role: string; created_at: string }>();
   const account = found.results[0];
   if (!account) return json({ error: "That household is not here." }, 404);
   return json({ account: publicAccount(account) });
 }
 
-function publicAccount(account: { email: string; name: string; block_lot: string; phone: string; status: string; role: string; created_at: string }) {
+function publicAccount(account: { email: string; name: string; block_lot: string; phone: string; street: string; status: string; role: string; created_at: string }) {
   return {
     email: account.email,
     name: account.name,
     phone: account.phone || "",
+    street: account.street || "",
     blockLot: account.block_lot,
     status: account.status === "approved" ? "approved" : "pending",
     role: account.role === "admin" ? "admin" : "resident",
@@ -429,18 +439,18 @@ async function decideAccount(request: Request, env: Env) {
     await env.DB.prepare("UPDATE accounts SET role = 'admin' WHERE email = ?").bind(email).run();
   }
   const updated = await env.DB.prepare(
-    "SELECT email, name, block_lot, phone, status, role, created_at FROM accounts WHERE email = ?",
+    "SELECT email, name, block_lot, phone, street, status, role, created_at FROM accounts WHERE email = ?",
   )
     .bind(email)
-    .all<{ email: string; name: string; block_lot: string; phone: string; status: string; role: string; created_at: string }>();
+    .all<{ email: string; name: string; block_lot: string; phone: string; street: string; status: string; role: string; created_at: string }>();
   const row = updated.results[0];
   return json({ account: publicAccount(row) });
 }
 
 async function readAccountFields(request: Request) {
-  let body: { email?: unknown; password?: unknown; name?: unknown; phone?: unknown; blockLot?: unknown };
+  let body: { email?: unknown; password?: unknown; name?: unknown; phone?: unknown; street?: unknown; blockLot?: unknown };
   try {
-    body = JSON.parse(await request.text()) as { email?: unknown; password?: unknown; name?: unknown; phone?: unknown; blockLot?: unknown };
+    body = JSON.parse(await request.text()) as { email?: unknown; password?: unknown; name?: unknown; phone?: unknown; street?: unknown; blockLot?: unknown };
   } catch {
     return null;
   }
@@ -448,15 +458,16 @@ async function readAccountFields(request: Request) {
   const password = typeof body.password === "string" ? body.password.slice(0, 200) : "";
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
   const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 40) : "";
+  const street = typeof body.street === "string" ? body.street.trim().slice(0, 80) : "";
   const blockLot = typeof body.blockLot === "string" ? body.blockLot.trim().slice(0, 80) : "";
-  if (!email || !password || !name || !phone || !blockLot) return null;
-  return { email, password, name, phone, blockLot };
+  if (!email || !password || !name || !phone || !street || !blockLot) return null;
+  return { email, password, name, phone, street, blockLot };
 }
 
 async function updateProfile(request: Request, env: Env) {
   const account = await accountFromRequest(request, env);
   if (!account) return json({ error: "Sign in again." }, 401);
-  let body: { name?: unknown; email?: unknown; phone?: unknown; blockLot?: unknown; password?: unknown };
+  let body: { name?: unknown; email?: unknown; phone?: unknown; street?: unknown; blockLot?: unknown; password?: unknown };
   try {
     body = JSON.parse(await request.text()) as typeof body;
   } catch {
@@ -465,9 +476,10 @@ async function updateProfile(request: Request, env: Env) {
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 160) : "";
   const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 40) : "";
+  const street = typeof body.street === "string" ? body.street.trim().slice(0, 80) : "";
   const blockLot = typeof body.blockLot === "string" ? body.blockLot.trim().slice(0, 80) : "";
   const password = typeof body.password === "string" ? body.password.slice(0, 200) : "";
-  if (!name || !email || !phone || !blockLot) return json({ error: "Add your name, email, phone number, and block and lot." }, 400);
+  if (!name || !email || !phone || !street || !blockLot) return json({ error: "Add your name, email, phone number, street, and block and lot." }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Use a real email address." }, 400);
   if (phone.replace(/\D/g, "").length < 7) return json({ error: "Add a phone number." }, 400);
   if (password && password.length < 6) return json({ error: "Use at least 6 characters for the new password." }, 400);
@@ -478,19 +490,19 @@ async function updateProfile(request: Request, env: Env) {
   if (password) {
     const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
     await env.DB.prepare(
-      "UPDATE accounts SET name = ?, email = ?, phone = ?, block_lot = ?, password_salt = ?, password_hash = ? WHERE email = ?",
+      "UPDATE accounts SET name = ?, email = ?, phone = ?, street = ?, block_lot = ?, password_salt = ?, password_hash = ? WHERE email = ?",
     )
-      .bind(name, email, phone, blockLot, salt, await hashPassword(password, salt), account.email)
+      .bind(name, email, phone, street, blockLot, salt, await hashPassword(password, salt), account.email)
       .run();
   } else {
-    await env.DB.prepare("UPDATE accounts SET name = ?, email = ?, phone = ?, block_lot = ? WHERE email = ?")
-      .bind(name, email, phone, blockLot, account.email)
+    await env.DB.prepare("UPDATE accounts SET name = ?, email = ?, phone = ?, street = ?, block_lot = ? WHERE email = ?")
+      .bind(name, email, phone, street, blockLot, account.email)
       .run();
   }
   if (email !== account.email) {
     await env.DB.prepare("UPDATE sessions SET email = ? WHERE email = ?").bind(email, account.email).run();
   }
-  return json({ name, email, phone, blockLot, role: account.role });
+  return json({ name, email, phone, street, blockLot, role: account.role });
 }
 
 async function currentAccount(request: Request, env: Env) {
@@ -713,12 +725,12 @@ async function accountFromRequest(request: Request, env: Env) {
   await ensureAccounts(env);
   const tokenHash = await sha256(token);
   const found = await env.DB.prepare(
-    `SELECT accounts.email, accounts.name, accounts.phone, accounts.block_lot, accounts.role, accounts.status
+    `SELECT accounts.email, accounts.name, accounts.phone, accounts.street, accounts.block_lot, accounts.role, accounts.status
      FROM sessions JOIN accounts ON accounts.email = sessions.email
      WHERE sessions.token_hash = ? AND sessions.expires_at > ?`,
   )
     .bind(tokenHash, new Date().toISOString())
-    .all<{ email: string; name: string; phone: string; block_lot: string; role: string; status: string }>();
+    .all<{ email: string; name: string; phone: string; street: string; block_lot: string; role: string; status: string }>();
   const account = found.results[0];
   if (!account || account.status !== "approved") return null;
   await env.DB.prepare("UPDATE sessions SET expires_at = ? WHERE token_hash = ?").bind(sessionExpiry(), tokenHash).run();
@@ -726,6 +738,7 @@ async function accountFromRequest(request: Request, env: Env) {
     email: account.email,
     name: account.name,
     phone: account.phone || "",
+    street: account.street || "",
     blockLot: account.block_lot,
     role: account.role === "admin" ? "admin" : "resident",
   };
@@ -770,6 +783,11 @@ async function ensureAccounts(env: Env) {
   }
   try {
     await env.DB.prepare("ALTER TABLE accounts ADD COLUMN phone TEXT NOT NULL DEFAULT ''").run();
+  } catch {
+    /* The column is already there. */
+  }
+  try {
+    await env.DB.prepare("ALTER TABLE accounts ADD COLUMN street TEXT NOT NULL DEFAULT ''").run();
   } catch {
     /* The column is already there. */
   }

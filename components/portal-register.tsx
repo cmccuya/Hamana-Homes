@@ -9,6 +9,7 @@ export function Register() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [street, setStreet] = useState("");
   const [blockLot, setBlockLot] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -17,8 +18,8 @@ export function Register() {
 
   async function ask(event: FormEvent) {
     event.preventDefault();
-    if (!email.trim() || !password || !name.trim() || !phone.trim() || !blockLot.trim()) {
-      setError("Add your email, password, name, phone number, and block and lot.");
+    if (!email.trim() || !password || !name.trim() || !phone.trim() || !street.trim() || !blockLot.trim()) {
+      setError("Add your email, password, name, phone number, street, and block and lot.");
       return;
     }
     const url = portalApi("/auth/register");
@@ -37,6 +38,7 @@ export function Register() {
           password,
           name: name.trim(),
           phone: phone.trim(),
+          street: street.trim(),
           blockLot: blockLot.trim(),
         }),
       });
@@ -99,6 +101,10 @@ export function Register() {
               <label>
                 Phone number
                 <input type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" placeholder="0917 000 0000" />
+              </label>
+              <label>
+                Street
+                <input value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Lanai" autoComplete="address-line1" />
               </label>
               <label>
                 Block and lot

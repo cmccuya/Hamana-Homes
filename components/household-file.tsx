@@ -9,6 +9,7 @@ type File = {
   email: string;
   name: string;
   phone: string;
+  street: string;
   blockLot: string;
   status: "pending" | "approved";
   role: "admin" | "resident";
@@ -95,6 +96,10 @@ export function HouseholdFile() {
             <div>
               <dt>Phone number</dt>
               <dd>{file.phone ? <a href={`tel:${file.phone}`}>{file.phone}</a> : "Not given"}</dd>
+            </div>
+            <div>
+              <dt>Street</dt>
+              <dd>{file.street || "Not given"}</dd>
             </div>
             <div>
               <dt>Block and lot</dt>

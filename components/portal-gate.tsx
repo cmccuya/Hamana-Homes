@@ -41,6 +41,8 @@ export function Gate() {
         name?: string;
         blockLot?: string;
         email?: string;
+        phone?: string;
+        street?: string;
         role?: "admin" | "resident";
         error?: string;
       };
@@ -49,7 +51,14 @@ export function Gate() {
         return;
       }
       rememberToken(body.token);
-      rememberHousehold({ name: body.name, blockLot: body.blockLot, email: body.email || address, role: body.role || "resident" });
+      rememberHousehold({
+        name: body.name,
+        blockLot: body.blockLot,
+        email: body.email || address,
+        phone: body.phone || "",
+        street: body.street || "",
+        role: body.role || "resident",
+      });
       await syncAlerts();
       router.push("/dashboard");
     } catch {
